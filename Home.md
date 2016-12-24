@@ -16,7 +16,7 @@ An easy tutorial is provided here in the form of a series of example scripts to 
 
 ## Taylor Diagrams
 * [Example 1](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-1) ([taylor1.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor1.py), [taylor1.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor1_example.png))
-* [Example 2](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-2) ([taylor2.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor2.py), [taylor1.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor2_example.png))
+* [Example 2](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-2) ([taylor2.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor2.py), [taylor2.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor2_example.png))
 * [Example 3](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-3) ([taylor3.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor3.py), [taylor3.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor3_example.png))
 * [Example 4](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-4) ([taylor4.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor4.py), [taylor4.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor4_example.png))
 * [Example 5](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram---Example-5) ([taylor5.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor5.py), [taylor5.png](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor5_example.png))
@@ -27,14 +27,14 @@ An easy tutorial is provided here in the form of a series of example scripts to 
 
 There is also a simple program in the Examples folder ([all_stats.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/all_stats.py)) that provides examples of how to calculate the various skill metrics used or available in the toolbox. All the calculated skill metrics are written to an Excel file for easy viewing and manipulation.
 
-* [bias_skill](https://github.com/PeterRochford/SkillMetrics/blob/master/bias_skill.py) : Calculate the bias between two variables
-* [brier_score](https://github.com/PeterRochford/SkillMetrics/blob/master/brier_score.py) : Calculate Brier score (BS) between two variables
-* [centered_rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/centered_rms_dev.py) : Calculate centered root-mean-square difference (CRMSD, E') between two variables
-* [check_taylor_stats](https://github.com/PeterRochford/SkillMetrics/blob/master/check_taylor_stats.py) : Checks input statistics satisfy Taylor diagram relation to <1%.
-* [rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/rms_dev.py) : Calculate the root-mean-square deviation (RMSD) between two variables
-* [rmse](https://github.com/PeterRochford/SkillMetrics/blob/master/rmse.py) : Calculate root-mean-square-error (RMSE) difference between two variables
-* [skill_score_brier](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_score_brier.py) : Calculate Brier skill score (BSS) between two variables
-* [skill_score_murphy](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_score_murphy.py) : Calculate non-dimensional skill score (SS) between two variables
+* [bias_skill](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/bias.py) : Calculate the bias between two variables
+* [brier_score](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/brier_score.py) : Calculate Brier score (BS) between two variables
+* [centered_rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/centered_rms_dev.py) : Calculate centered root-mean-square difference (CRMSD, E') between two variables
+* [check_taylor_stats](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/check_taylor_stats.py) : Checks input statistics satisfy Taylor diagram relation to <1%.
+* [rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/rms_dev.py) : Calculate the root-mean-square deviation (RMSD) between two variables
+* [rmse](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/rmse.py) : Calculate root-mean-square-error (RMSE) difference between two variables
+* [skill_score_brier](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_brier.py) : Calculate Brier skill score (BSS) between two variables
+* [skill_score_murphy](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_murphy.py) : Calculate non-dimensional skill score (SS) between two variables
 
 # References
 
