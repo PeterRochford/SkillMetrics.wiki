@@ -27,12 +27,11 @@ An easy tutorial is provided here in the form of a series of example scripts to 
 
 There is also a simple program in the Examples folder ([all_stats.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/all_stats.py)) that provides examples of how to calculate the various skill metrics used or available in the toolbox. All the calculated skill metrics are written to an Excel file for easy viewing and manipulation.
 
-* [bias_skill](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/bias.py) : Calculate the bias between two variables
+* [bias](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/bias.py) : Calculate the bias between two variables
 * [brier_score](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/brier_score.py) : Calculate Brier score (BS) between two variables
 * [centered_rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/centered_rms_dev.py) : Calculate centered root-mean-square difference (CRMSD, E') between two variables
 * [check_taylor_stats](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/check_taylor_stats.py) : Checks input statistics satisfy Taylor diagram relation to <1%.
-* [rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/rms_dev.py) : Calculate the root-mean-square deviation (RMSD) between two variables
-* [rmse](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/rmse.py) : Calculate root-mean-square-error (RMSE) difference between two variables
+* [rmsd](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/rms_dev.py) : Calculate the root-mean-square deviation (RMSD) between two variables
 * [skill_score_brier](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_brier.py) : Calculate Brier skill score (BSS) between two variables
 * [skill_score_murphy](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_murphy.py) : Calculate non-dimensional skill score (SS) between two variables
 
