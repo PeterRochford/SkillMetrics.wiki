@@ -4,7 +4,7 @@ This package contains a collection of functions for calculating the skill of mod
 
 # Installation
 
-To install the package simply use the pip command (Note package availability is still pending)
+To install the package simply use the pip command:
 
 pip install SkillMetrics
 
