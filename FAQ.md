@@ -38,3 +38,45 @@ To make this change for a source folder installation in MacOS or Windows, perfor
 6. Click the OK button.
 
 The SkillMetrics package should now be found by the calling Python script.
+
+
+Q2. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
+
+Traceback (most recent call last):
+  File "/Users/Peter/git/SkillMetrics/Examples/target7.py", line 112, in <module>
+    markerSize = 10, alpha = 0.0)
+  File "/Users/Peter/git/SkillMetrics/skill_metrics/target_diagram.py", line 75, in target_diagram
+    plot_pattern_diagram_markers(RMSDs,Bs,option)
+  File "/Users/Peter/git/SkillMetrics/skill_metrics/plot_pattern_diagram_markers.py", line 65, in plot_pattern_diagram_markers
+    rgba = clr.to_rgb(option['markercolor']) + (alpha,)
+AttributeError: 'module' object has no attribute 'to_rgb'
+
+A2. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
+
+% /usr/bin/python
+Python 2.7.10 (default, Jul 14 2015, 19:46:27) 
+[GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.39)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import matplotlib
+>>> matplotlib.__version__
+'1.3.1'
+>>> ^D
+
+You can resolve this problem by installing matplotlib 2.0.0 by upgrading the package using the following pip command:
+
+% pip install --upgrade matplotlib
+
+or 
+
+% pip install -U matplotlib
+
+A check on the version after installation completes should yield the following result:
+
+% python
+Python 2.7.10 (v2.7.10:15c95b7d81dc, May 23 2015, 09:33:12) 
+[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import matplotlib
+>>> matplotlib.__version__
+2.0.0
+>>> ^D
