@@ -44,6 +44,12 @@ There is also a simple program in the Examples folder ([all_stats.py](https://gi
 * [skill_score_brier](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_brier.py) : Calculate Brier skill score (BSS) between two variables
 * [skill_score_murphy](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/skill_score_murphy.py) : Calculate non-dimensional skill score (SS) between two variables
 
+# Plotting Options
+
+A list of the currently available plotting options for the diagrams can be found by following the links below:
+* [target diagram](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Options)
+* [Taylor diagram](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram-Options)
+
 # Trouble Shooting
 
 For problems encountered using the package refer to the [FAQ](https://github.com/PeterRochford/SkillMetrics/wiki/FAQ) page of the Wiki.
