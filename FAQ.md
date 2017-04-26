@@ -42,55 +42,70 @@ The SkillMetrics package should now be found by the calling Python script.
 
 Q2. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
 
-Traceback (most recent call last):
-  File "/Users/Peter/git/SkillMetrics/Examples/target7.py", line 112, in <module>
-    markerSize = 10, alpha = 0.0)
-  File "/Users/Peter/git/SkillMetrics/skill_metrics/target_diagram.py", line 75, in target_diagram
-    plot_pattern_diagram_markers(RMSDs,Bs,option)
-  File "/Users/Peter/git/SkillMetrics/skill_metrics/plot_pattern_diagram_markers.py", line 65, in plot_pattern_diagram_markers
-    rgba = clr.to_rgb(option['markercolor']) + (alpha,)
-AttributeError: 'module' object has no attribute 'to_rgb'
+`Traceback (most recent call last):`
+
+`  File "/Users/Peter/git/SkillMetrics/Examples/target7.py", line 112, in <module>`
+
+   `markerSize = 10, alpha = 0.0)`
+
+`  File "/Users/Peter/git/SkillMetrics/skill_metrics/target_diagram.py", line 75, in target_diagram`
+
+    `plot_pattern_diagram_markers(RMSDs,Bs,option)`
+
+`  File "/Users/Peter/git/SkillMetrics/skill_metrics/plot_pattern_diagram_markers.py", line 65, in plot_pattern_diagram_markers`
+
+`   rgba = clr.to_rgb(option['markercolor']) + (alpha,)`
+
+`AttributeError: 'module' object has no attribute 'to_rgb'`
 
 A2. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
 
-\% /usr/bin/python
+`% /usr/bin/python`
 
-Python 2.7.10 (default, Jul 14 2015, 19:46:27)
+`Python 2.7.10 (default, Jul 14 2015, 19:46:27)`
 
-[GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.39)] on darwin
+`[GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.39)] on darwin`
 
-Type "help", "copyright", "credits" or "license" for more information.
+`Type "help", "copyright", "credits" or "license" for more information.`
 
-\>\>\> import matplotlib
+`>>> import matplotlib`
 
-\>\>\> matplotlib.__version__
+`>>> matplotlib.__version__`
 
-'1.3.1'
+`'1.3.1'`
 
-\>\>\> ^D
+`>>> ^D`
 
-You can resolve this problem by installing matplotlib 2.0.0 by upgrading the package using the following pip command:
+You can resolve this problem by upgrading to matplotlib 2.0.0 using the following pip command:
 
-% pip install --upgrade matplotlib
+`% pip install --upgrade matplotlib`
 
 or 
 
-% pip install -U matplotlib
+`% pip install -U matplotlib`
 
 A check on the version after installation completes should yield the following result:
 
-\% python
+`% python`
 
-Python 2.7.10 (v2.7.10:15c95b7d81dc, May 23 2015, 09:33:12)
+`Python 2.7.10 (v2.7.10:15c95b7d81dc, May 23 2015, 09:33:12)`
 
-[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin
+`[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin`
 
-Type "help", "copyright", "credits" or "license" for more information.
+`Type "help", "copyright", "credits" or "license" for more information.`
 
-\>\>\> import matplotlib
+`>>> import matplotlib`
 
-\>\>\> matplotlib.__version__
+`>>> matplotlib.__version__`
 
-2.0.0
+`2.0.0`
 
-\>\>\> ^D
+`>>> ^D`
+
+Q3. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
+
+A3. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+
+Q4. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
+
+A4. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
