@@ -1,4 +1,4 @@
-How to create a taylor diagram with overlaid markers.
+How to create a Taylor diagram with overlaid markers.
 
 An eight example of how to create a Taylor diagram given one set of reference observations and multiple model predictions for the quantity.
 
