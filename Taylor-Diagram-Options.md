@@ -5,6 +5,12 @@ General options:
 * * 1 or 2: Panels to display (1 for positive correlations, 2 for positive and negative correlations). Default value depends on correlations (CORs)
 * 'overlay'
 * * 'on' / 'off' (default): Switch to overlay current statistics on Taylor diagram. Only markers will be displayed.
+* 'alpha'
+* * Blending of symbol face color (0.0 transparent through 1.0 opaque) (Default: 1.0)
+* 'axismax'
+* * Maximum for the radial contours
+* 'colormap'
+* * 'on'/ 'off' (default): Switch to map color shading of markers to colormap ('on') or min to max range of RMSDz values ('off'). Set to same value as option 'nonRMSDz'.
 
 Marker options:
 * 'MarkerDisplayed'
@@ -20,6 +26,8 @@ OPTIONS when 'MarkerDisplayed' == 'marker'
 * * Marker color
 * 'markerLegend'
 * * 'on' / 'off' (default): Use legend for markers'
+* 'markerSize'
+* * Marker size (Default: 10)
 
 OPTIONS when 'MarkerDisplayed' == 'colorbar'
 * 'nonRMSDz'
@@ -36,6 +44,8 @@ RMS axis options:
 * * 'on' (default) / 'off': Show the RMS tick labels
 * 'tickRMSangle'
 * * Angle for RMS tick labels with the observation point. Default: 135 deg.
+* 'rmsLabelFormat'
+* * String format for RMS contour labels, e.g. '0:.2f'. (Default '0', format as specified by str function.)
 * 'styleRMS'
 * * Linestyle of the RMS grid
 * 'widthRMS'
@@ -72,6 +82,16 @@ CORRELATION axis options:
 * * Line width of the COR grid
 * 'titleCOR'
 * * 'on' (default) / 'off': Show CORRELATION axis title
+
+Observation Point options:
+* 'markerObs'
+* * Marker to use for x-axis indicating observed STD. A choice of 'none' will suppress appearance of marker. (Default 'none')
+* 'styleObs'
+* * Line style for observation grid line. A choice of empty string ('') will suppress appearance of the grid line. (Default: '')
+* 'titleOBS'
+* * Label for observation point (Default: '')
+* 'widthOBS'
+* * Line width for observation grid line
 
 CONTROL options:
 * 'checkStats'
