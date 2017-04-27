@@ -17,7 +17,9 @@ OPTIONS when 'MarkerDisplayed' == 'marker'
 * 'markerColor'
 * * Marker color
 * 'markerLegend'
-* * 'on' / 'off' (default): Use legend for markers'
+* * 'on' / 'off' (default): Use legend for markers
+* 'markerSize'
+* * Marker size (Default: 10)
 
 OPTIONS when 'MarkerDisplayed' == 'colorbar'
 * 'nonRMSDs'
@@ -38,6 +40,8 @@ Axes options:
 * * Max for the Bias & uRMSD axis
 
 Diagram options:
+* 'alpha'
+* * Blending of symbol face color (0.0 transparent through 1.0 opaque). (Default : 1.0)
 * 'circles'
 * * define the radii of circles to draw (default of (maximum RMSDs)*[.7 1], [.7 1] when normalized diagram)
 * 'circleLineSpec'
