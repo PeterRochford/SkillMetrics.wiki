@@ -1,6 +1,20 @@
 # Frequently Asked Questions
 
-Q1. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
+Q1. I tried installing/upgrading the Skill Metrics package using the following pip install commands but it did not work for me:
+
+% pip install SkillMetrics
+
+or
+
+% pip install SkillMetrics --upgrade
+
+Is there another way to install the package?
+
+A1. Try installing the package by downloading it directly from the GitHub web page and running the setup.py script in the top level folder:
+
+% python setup.py install
+
+Q2. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
 
 Traceback (most recent call last):
 
@@ -10,7 +24,7 @@ Traceback (most recent call last):
 
 ImportError: No module named skill_metrics
 
-A1. Check that the Eclipse configuration for Python Interpreters includes the directory within which packages are installed. For MacOS, the Skill Metrics package is installed in /Library/Frameworks/Python.Frameworks/Versions/2.7/lib/python2.7/site-packages. Alternatively, if you have downloaded the complete directory tree from GitHub you will need to include the root folder in the PYTHONPATH, e.g. /${PROJECT_DIR_NAME}. Instructions are given below for Eclipse Neon.2 Release (4.6.2).
+A2. Check that the Eclipse configuration for Python Interpreters includes the directory within which packages are installed. For MacOS, the Skill Metrics package is installed in /Library/Frameworks/Python.Frameworks/Versions/2.7/lib/python2.7/site-packages. Alternatively, if you have downloaded the complete directory tree from GitHub you will need to include the root folder in the PYTHONPATH, e.g. /${PROJECT_DIR_NAME}. Instructions are given below for Eclipse Neon.2 Release (4.6.2).
 
 _PIP Package Installation_
 
@@ -40,7 +54,7 @@ To make this change for a source folder installation in MacOS or Windows, perfor
 The SkillMetrics package should now be found by the calling Python script.
 
 
-Q2. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
+Q3. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
 
 `Traceback (most recent call last):`
 
@@ -58,7 +72,7 @@ Q2. Why does the Skill Metrics package report the following error when plotting 
 
 `AttributeError: 'module' object has no attribute 'to_rgb'`
 
-A2. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
+A3. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
 
 `% /usr/bin/python`
 
@@ -102,10 +116,10 @@ A check on the version after installation completes should yield the following r
 
 `>>> ^D`
 
-Q3. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
+Q4. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
 
-A3. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+A4. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
 
-Q4. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
+Q5. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
 
-A4. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+A5. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
