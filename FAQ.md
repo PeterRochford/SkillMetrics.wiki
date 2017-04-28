@@ -14,6 +14,7 @@ A1. Try installing the package by downloading it directly from the GitHub web pa
 
 % python setup.py install
 
+
 Q2. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
 
 Traceback (most recent call last):
@@ -116,10 +117,27 @@ A check on the version after installation completes should yield the following r
 
 `>>> ^D`
 
+
 Q4. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
 
 A4. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
 
+
 Q5. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
 
 A5. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+
+
+Q6. Is there a way to easily change the size of the fonts on the target and Taylor diagrams?
+
+A6. This is possible using the matplotlib customization function _matplotlib.rc_ within your main program to dynamically change the font size of all the text. For example, to set all the text to us a font size of 11 pt include the following pair of statements:
+
+`import matplotlib as mpl`
+
+`mpl.rc('font', size=11)`
+
+Note that applying other features such as 
+
+`mpl.rc('legend', fontsize='large')`
+
+will not work because this property is explicitly overridden in the function _plot_pattern_diagram_marker_. Of course, you can always choose to edit the functions in the SkillMetrics functions to tailor the diagram properties to your preferences.
