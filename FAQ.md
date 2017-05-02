@@ -141,3 +141,12 @@ Note that applying other features such as
 `mpl.rc('legend', fontsize='large')`
 
 will not work because this property is explicitly overridden in the function _plot_pattern_diagram_marker_. Of course, you can always choose to edit the functions in the SkillMetrics functions to tailor the diagram properties to your preferences.
+
+
+Q7. Is there a way to retrieve the earlier matplotlib 1.x font style for the text?
+
+A7. This is possible using the matplotlib 2.0 style use function within your main program to change the font style to classic.
+
+`import matplotlib as mpl`
+
+`mpl.style.use('classic')`
