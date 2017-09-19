@@ -130,7 +130,7 @@ A5. Use the **check_duplicate_stats** function to find the pairs of points that 
 
 Q6. Is there a way to easily change the size of the fonts on the target and Taylor diagrams?
 
-A6. This is possible using the matplotlib customization function _matplotlib.rc_ within your main program to dynamically change the font size of all the text. For example, to set all the text to us a font size of 11 pt include the following pair of statements:
+A6. This is possible using the matplotlib customization function _matplotlib.rc_ within your main program to dynamically change the font size of all the text. For example, to set all the text to use a font size of 11 pt include the following pair of statements:
 
 `import matplotlib as mpl`
 
