@@ -1,15 +1,15 @@
-An exhaustive list of options is available to customize the appearance of the target diagram and are listed below for convenience of reference. The format for their use is "??option" followed by "value". For example, to produce a target diagram that labels the points and changes the axis options for BIAS and CRMSD, the command would appear as (cf. target2.m)
+An exhaustive list of options is available to customize the appearance of the target diagram and are listed below for convenience of reference. The format for their use is "option = value". For example, to produce a target diagram that labels the points and changes the axis options for BIAS and CRMSD, the command would appear as (cf. target2.py)
 
-[hp, ht, axl] = target_diagram(bias,crmsd,rmsd, 'markerLabel',label, 'ticks',-50.0:10.0:50.0);
+sm.target_diagram(bias,crmsd,rmsd, markerLabel = label, ticks = np.arange(-50,60,10))
 
 These options can also be obtained by calling the target diagram function without arguments at a Python command line:
 ::
 
-``% python``
+% python
 
-``>>> import skill_metrics as sm``
+>>> import skill_metrics as sm
 
-``>>> sm.target_diagram()``
+>>> sm.target_diagram()
 
 General Options
 ---------------
