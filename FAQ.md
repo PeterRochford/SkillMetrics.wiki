@@ -150,3 +150,16 @@ A7. This is possible using the matplotlib 2.0 style use function within your mai
 `import matplotlib as mpl`
 
 `mpl.style.use('classic')`
+
+
+Q8. When I try to run the taylor2.py example program I encounter problems with loading the taylor_data.pkl data file. How to fix this problem?
+
+A8. Pickling is a way to convert a python object (list, dict, etc.) into a character stream. The idea is that this character stream contains all the information necessary to reconstruct the object in another python script. A problem with loading the pickle file may occur if you downloaded the .pkl file directly from GitHub. The file may get downloaded in html format rather than pkl. Check that the downloaded file has a binary format and if not, then download the file again making sure it preserves its native file format.
+
+
+Q9. When I try to run the taylor2.py example program from the command line in the Scientific PYthon Development EnviRonment (Spyder) it doesn't use the same graphics as what appears in the plot examples. How to correct this problem?
+
+A9. Implementing the following lines at the beginning of the example program apparently corrects the problem:
+
+import matplotlib
+matplotlib.use('TkAgg')
