@@ -161,5 +161,15 @@ Q9. When I try to run the taylor2.py example program from the command line in th
 
 A9. Implementing the following lines at the beginning of the example program apparently corrects the problem:
 
-import matplotlib
-matplotlib.use('TkAgg')
+`import matplotlib`
+
+`matplotlib.use('TkAgg')`
+
+
+Q10. When I produce a diagram containing small values for the ticks on the axes I get a messy looking diagram with tick values containing many significant values, e.g. 0.0300000000000013. How can I limit the values to a much smaller number of significant figures, e.g. 0.03?
+
+A10. This problem typically arises when using the numpy arange function to produce a range of values for the axes tick values. The easy way to correct the problem is to round off the resulting values with the numpy around function and then provide these values to the target_diagram or taylor_diagram function, e.g.
+
+`ticks = np.around(np.arange(-0.03,0.031,0.01),2))`
+
+`sm.target_diagram(bias,crmsd,rmsd, markerLabel = label, ticks = ticks)`
