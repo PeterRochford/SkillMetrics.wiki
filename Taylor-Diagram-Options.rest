@@ -64,7 +64,7 @@ Options when MarkerDisplayed is 'colorbar'
    :widths: 2 10
 
    * - cmapZData
-     - data values to use for color mapping of markers, e.g. RMSD or BIAS (Default empty)
+     - data values to use for color mapping of markers, e.g. RMSD or BIAS (Default empty). Used to make range of values appear beside color bar.
    * - titleColorBar
      - Title of the colorbar
 
