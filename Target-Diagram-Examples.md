@@ -1,5 +1,3 @@
-# Target Diagram Examples
-
 The target diagrams produced by the several examples posted on this wiki are shown below to make it easier for users to identify the best starting point for their specific need. Each numbered example provides a link to a more detailed description of the plotting features used to create the diagram.
 
 [Target Diagram Example 1](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram---Example-1)
