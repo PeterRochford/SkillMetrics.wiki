@@ -10,10 +10,32 @@ or
 
 Is there another way to install the package?
 
-A1. Try installing the package by downloading it directly from the GitHub web page and running the setup.py script in the top level folder:
+A1. You may want to first try installing the package as a superuser because of how permissions are set on your computer.
+
+% sudo pip install SkillMetrics
+
+or
+
+% sudo pip install SkillMetrics --upgrade
+
+Second, you might also try installing the package by downloading it directly from the GitHub web page and running the setup.py script in the top level folder:
 
 % python setup.py install
 
+Note that depending upon how your pip is defined, you may be installing the package under Python 2.7 versus your latest Python 3. To find out which one, run pip with a request for the version:
+
+% which pip
+/opt/local/bin/pip
+% pip --version
+pip 19.1 from /opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/pip (python 2.7)
+
+To install under Python 3 you may have to use the pip3 command instead.
+
+% sudo pip3 install SkillMetrics
+
+or
+
+% sudo pip3 install SkillMetrics --upgrade
 
 Q2. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
 
