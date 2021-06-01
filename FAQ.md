@@ -195,3 +195,14 @@ A10. This problem typically arises when using the numpy arange function to produ
 `ticks = np.around(np.arange(-0.03,0.031,0.01),2))`
 
 `sm.target_diagram(bias,crmsd,rmsd, markerLabel = label, ticks = ticks)`
+
+
+Q11. The graphs generated through the SkillMetrics Python package show individual model RMSD values on my Taylor diagram that are different from the RMSD values calculated from my raw CSV data. Why?
+
+A11. The RMSD contours displayed on the Taylor diagram are centered RMSD. The convention for Taylor diagrams is to use the "RMSD" label rather than "CRMSD". As a consequence, many users mistakenly calculate these centered RMSD using the "rmsd" function rather than the "centered_rms_dev" in the SkillMetrics package:
+
+`rmsd = sm.rmsd(pred,obs) # root-mean-square deviation`
+
+`crmsd = sm.centered_rms_dev(pred,obs) # centered-root-mean-square deviation`
+
+Make certain you are calculating centered RMSD values from your raw data when wishing to compare against the values plotted in the Taylor diagram. Note that the taylor_statistics function returns CRMSD values and not RMSD. 
