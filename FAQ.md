@@ -206,3 +206,59 @@ A11. The RMSD contours displayed on the Taylor diagram are centered RMSD. The co
 `crmsd = sm.centered_rms_dev(pred,obs) # centered-root-mean-square deviation`
 
 Make certain you are calculating centered RMSD values from your raw data when wishing to compare against the values plotted in the Taylor diagram. Note that the taylor_statistics function returns CRMSD values and not RMSD. 
+
+
+Q12. The centered RMSD values values calculated from my raw CSV data do not appear on the Taylor diagrams where they should relative to the contours. Why?
+
+A12. Check whether you are calculating the statistics for each model using a different set of observations for each model. That is the set of data for each model has its own unique set of observation data to which it is paired. This is a mistake commonly made by users inexperienced in the use of these diagrams. A Taylor diagram is only meaningful if you calculate all your model predictions with respect to the same set of observations. 
+
+The key point to understand is that in the Taylor diagram the Centered RMSD (CRMSD) contours have an origin that is specified by the value of the standard deviation (SDEV) of the observations. If different observations are used for the statistics calculated for the differences between each model and observation, then the standard deviation of the observations changes for each model point. The RMSD contours change position accordingly as do the locations of the model points in the Taylor diagram. Comparing the location of the model points relative to the observation RMSD point on the x-axis then becomes meaningless as it is not a constant reference. The underlying Taylor criterion is not satisfied and the value of the diagram is lost. 
+
+To visually illustrate, I’ve created three Taylor diagrams below using model predictions that each have separate observations and for which the statistics were calculated using these data. In each Taylor diagram the standard deviation of the observations paired with a different model is used: M3, M5, and M9. The statistics used in the creation of each Taylor diagram is shown above the diagram with "N" column showing the number of observations. The "Obs" line shows the observation standard deviation used in the Taylor diagram (sdevr) and serves to identify the model predictions to which it is paired. As these figures clearly show, the RMSD contours in the Taylor diagrams change, the position of the points relative to the contours are different in each case, and it is not straightforward to draw a conclusion as to the best model result. 
+<pre>
+  Model     N     crmsd     ccoef     sdevf     sdevr  
+0   Obs  1868  0.000000  1.000000  1.440221  1.399578  
+1    M1  2588  0.777253  0.769187  1.130161  1.156618  
+2    M2  1183  0.829660  0.535244  0.883222  0.835697  
+3    M3  1868  0.980484  0.761945  1.440221  1.399578  
+4    M4   301  1.354128  0.798773  1.706210  2.246014  
+5    M5   299  1.602221  0.881960  0.479432  2.009045  
+6    M6   286  1.586683  0.866994  0.508558  2.007231  
+7    M7   184  0.687430  0.754403  0.619057  1.021486  
+8    M8   230  0.406422  0.937196  1.164650  1.079176  
+9    M9   828  0.673950  0.752989  1.015737  0.851245  
+</pre>
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M3.png)
+
+<pre>
+  model     N     crmsd     ccoef     sdevf     sdevr  
+0   Obs   299  0.000000  1.000000  0.479432  2.009045  
+1    M1  2588  0.777253  0.769187  1.130161  1.156618  
+2    M2  1183  0.829660  0.535244  0.883222  0.835697  
+3    M3  1868  0.980484  0.761945  1.440221  1.399578  
+4    M4   301  1.354128  0.798773  1.706210  2.246014  
+5    M5   299  1.602221  0.881960  0.479432  2.009045  
+6    M6   286  1.586683  0.866994  0.508558  2.007231  
+7    M7   184  0.687430  0.754403  0.619057  1.021486  
+8    M8   230  0.406422  0.937196  1.164650  1.079176  
+9    M9   828  0.673950  0.752989  1.015737  0.851245  
+</pre>
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M5.png)
+
+<pre>
+  model     N     crmsd     ccoef     sdevf     sdevr  
+0   Obs   828  0.000000  1.000000  1.015737  0.851245  
+1    M1  2588  0.777253  0.769187  1.130161  1.156618  
+2    M2  1183  0.829660  0.535244  0.883222  0.835697  
+3    M3  1868  0.980484  0.761945  1.440221  1.399578  
+4    M4   301  1.354128  0.798773  1.706210  2.246014  
+5    M5   299  1.602221  0.881960  0.479432  2.009045  
+6    M6   286  1.586683  0.866994  0.508558  2.007231  
+7    M7   184  0.687430  0.754403  0.619057  1.021486  
+8    M8   230  0.406422  0.937196  1.164650  1.079176  
+9    M9   828  0.673950  0.752989  1.015737  0.851245  
+</pre>
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M9.png)
