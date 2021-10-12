@@ -265,7 +265,11 @@ To visually illustrate, I’ve created three Taylor diagrams below using model p
 
 Q13. How to add more radial RMSD contours?
 
-A14. You can specify the RMSD contours using the tickRMS option as well as control the precision of the numeric labels using the rmsLabelFormat option:
+A13. You can specify the RMSD contours using the tickRMS option as well as control the precision of the numeric labels using the rmsLabelFormat option:
 
 `sm.taylor_diagram(sdev,crmsd,ccoef, tickRMS = np.arange(0,60,20), `
                       `rmsLabelFormat = ':.1f')`
+
+Q14. Is it possible to limit the correlation range within a Taylor diagram when there is a cloud of data with similar correlation values so as to make the plot clarity better?
+
+A14. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see “Taylor Diagram Primer” document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
