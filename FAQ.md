@@ -276,7 +276,7 @@ A14. It is not possible to limit the correlation range because the Taylor diagra
 
 Q15. How to see the contents of the pickle files used in the target and taylor example scripts?
 
-A15. You can find out the contents of what has been loaded from a pkl file using the type() and vars() functions on the object loaded from the file. Some example code for the pkl file used for the example target scripts is included below. 
+A15. You can find out the contents of what has been loaded from a pkl file using the type() and vars() functions on the object loaded from the file. Some example code for the pkl file used for the example target diagram scripts is included below. 
 
 `# Simple Python script`
 
@@ -309,3 +309,41 @@ A15. You can find out the contents of what has been loaded from a pkl file using
 
     `# Print the variables of the object loaded from pickle file`
     `pprint(vars(object))`
+
+Q16. How how can I convert pkl file to csv using python?
+
+A16. There are many solutions for this on the Internet and your particular implementation will depend upon the contents of the pickle file. Enclosed below is a simple solution using pandas for the pkl file used for the example target diagram scripts. 
+
+`import pandas`
+
+`import pickle`
+
+`class Container(object): `
+    
+    `def __init__(self, pred1, pred2, pred3, ref):`
+        `self.pred1 = pred1`
+        `self.pred2 = pred2`
+        `self.pred3 = pred3`
+        `self.ref = ref`
+
+`if __name__ == '__main__':`
+
+    `# Read data from pickle file`
+    `with open('target_data.pkl3', 'rb') as f:`
+        `object = pickle.load(f)`
+
+    `# Write each data structure to a CSV file`
+    `df = pandas.DataFrame(object.pred1)`
+    `df.to_csv(r'pred1.csv')`
+    
+    `# Write each data structure to a CSV file`
+    `df = pandas.DataFrame(object.pred2)`
+    `df.to_csv(r'pred2.csv')`
+    
+    `# Write each data structure to a CSV file`
+    `df = pandas.DataFrame(object.pred3)`
+    `df.to_csv(r'pred3.csv')`
+    
+    `# Write each data structure to a CSV file`
+    `df = pandas.DataFrame(object.ref)`
+    `df.to_csv(r'ref.csv')`
