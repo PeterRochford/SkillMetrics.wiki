@@ -273,3 +273,39 @@ A13. You can specify the RMSD contours using the tickRMS option as well as contr
 Q14. Is it possible to limit the correlation range within a Taylor diagram when there is a cloud of data with similar correlation values so as to make the plot clarity better?
 
 A14. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see “Taylor Diagram Primer” document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
+
+Q15. How to see the contents of the pickle files used in the target and taylor example scripts?
+
+A15. You can find out the contents of what has been loaded from a pkl file using the type() and vars() functions on the object loaded from the file. Some example code for the pkl file used for the example target scripts is included below. 
+
+`# Simple Python script`
+
+`import pandas`
+
+`import pickle`
+
+`from pprint import pprint`
+
+`class Container(object): `
+
+    `def __init__(self, pred1, pred2, pred3, ref):`
+
+        `self.pred1 = pred1`
+
+        `self.pred2 = pred2`
+
+        `self.pred3 = pred3`
+
+        `self.ref = ref`
+
+`if __name__ == '__main__':`
+
+    `# Read data from pickle file`
+    `with open('target_data.pkl3', 'rb') as f:`
+        `object = pickle.load(f)`
+        
+    `# Report data type of object loaded from pickle file`
+    `print('type(object): ', type(object))`
+
+    `# Print the variables of the object loaded from pickle file`
+    `pprint(vars(object))`
