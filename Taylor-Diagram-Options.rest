@@ -18,16 +18,35 @@ General Options
 .. list-table::
    :widths: 2 10
 
+   * - alpha
+     - Blending of symbol face color (0.0 transparent through 1.0 opaque) (Default: 1.0)
+   * - axisMax
+     - Maximum for the radial contours
+   * - colFrame
+     - Color for the y and x spines
+   * - colorMap
+     - 'on' / 'off' (default): Switch to map color shading of markers to colormap ("on") or min to max range of RMSDz values ("off"). Set to same value as option "nonRMSDz".
+   * - labelWeight
+     - Weight of the x & y axis labels
    * - numberPanels
      - 1 or 2: Panels to display (1 for positive correlations, 2 for positive and negative correlations). Default value depends on correlations (CORs).
    * - overlay
      - 'on' / 'off' (default): Switch to overlay current statistics on Taylor diagram. Only markers will be displayed.
-   * - alpha
-     - Blending of symbol face color (0.0 transparent through 1.0 opaque) (Default: 1.0)
-   * - axismax
-     - Maximum for the radial contours
-   * - colormap
-     - 'on' / 'off' (default): Switch to map color shading of markers to colormap ("on") or min to max range of RMSDz values ("off"). Set to same value as option "nonRMSDz".
+
+Options when ColorMap is 'on'
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :widths: 2 10
+
+   * - cmap
+     - Choice of colormap. (Default: 'jet')
+   * - cmap_marker
+     - Marker to use with colormap (Default: 'd')
+   * - cmap_vmax
+     - Maximum range of colormap (Default: None)
+   * - cmap_vmin
+     - Minimum range of colormap (Default: None)
 
 Marker Options
 --------------
@@ -46,12 +65,14 @@ Options when MarkerDisplayed is 'marker'
 .. list-table::
    :widths: 2 10
 
+   * - markerColor
+     - Single color to use for all markers
+   * - markerColors
+     - Dictionary with up to two colors as keys ('face', 'edge') to use for all markers when 'markerlegend' == 'off' or None. If None or 'markerlegend' == 'on', then uses only the value of 'markercolor'. (Default: None)
    * - markerLabel
      - Labels for markers
    * - markerLabelColor
      - Marker label color (Default: black)
-   * - markercolor
-     - Marker color
    * - markerLegend
      - 'on' / 'off' (default): Use legend for markers
    * - markerSize
@@ -67,6 +88,8 @@ Options when MarkerDisplayed is 'colorbar'
 
    * - cmapZData
      - data values to use for color mapping of markers, e.g. RMSD or BIAS (Default empty). Used to make range of values appear beside color bar.
+   * - locationColorBar
+     - Location for the colorbar, 'NorthOutside' or 'EastOutside'.
    * - titleColorBar
      - Title of the colorbar
 
@@ -76,28 +99,28 @@ RMS Axis Options
 .. list-table::
    :widths: 2 10
 
-   * - tickRMS
-     - RMS values to plot gridding circles from observation point
-   * - rincRMS
-     - axis tick increment for RMS values
    * - colRMS
      - RMS grid and tick labels color. (Default: green)
-   * - showlabelsRMS
-     - 'on' / 'off' (default): Show the RMS tick labels
-   * - tickRMSangle
-     - Angle for RMS tick labels with the observation point. (Default: 135 deg.)
-   * - rmsLabelFormat
-     - String format for RMS contour labels, e.g. '0:.2f'. (Default '0', format as specified by str function.)
-   * - styleRMS
-     - Linestyle of the RMS grid
-   * - widthRMS
-     - Line width of the RMS grid
    * - labelRMS
      - RMS axis label (Default: 'RMSD')
+   * - rincRMS
+     - Axis tick increment for RMS values
+   * - rmsLabelFormat
+     - String format for RMS contour labels, e.g. '0:.2f'. (Default '0', format as specified by str function.)
+   * - showlabelsRMS
+     - 'on' / 'off' (default): Show the RMS tick labels
+   * - styleRMS
+     - Line style of the RMS grid
+   * - tickRMS
+     - RMS values to plot gridding circles from observation point
+   * - tickRMSangle
+     - Angle for RMS tick labels with the observation point. (Default: 135 deg.)
    * - titleRMS
      - 'on' / 'off' (default): Show RMSD axis title 
    * - titleRMSDangle
-     - angle at which to display the 'RMSD' label for the RMS contours (Default: 160 degrees)
+     - Angle at which to display the 'RMSD' label for the RMS contours (Default: 160 degrees)
+   * - widthRMS
+     - Line width of the RMS grid
 
 STD Axis Options
 ----------------
@@ -105,16 +128,18 @@ STD Axis Options
 .. list-table::
    :widths: 2 10
 
-   * - tickSTD
-     - STD values to plot gridding circles from observation point
-   * - rincSTD
-     - axis tick increment for STD values
    * - colSTD
      - STD grid and tick labels color. (Default: black)
+   * - colsSTD
+     - STD dictionary of grid colors with: 'grid', 'tick_labels', 'title' keys/values. If not provided or None, considers the monotonic 'colSTD' argument. ("Default: None")
+   * - rincSTD
+     - Axis tick increment for STD values
    * - showlabelsSTD
      - 'on' / 'off' (default): Show the STD tick labels
    * - styleSTD
-     - Linestyle of the STD grid
+     - Line style of the STD grid
+   * - tickSTD
+     - STD values to plot gridding circles from observation point
    * - titleSTD
      - 'on' / 'off' (default): Show STD axis title
    * - widthSTD
@@ -126,14 +151,16 @@ Correlation Axis Options
 .. list-table::
    :widths: 2 10
 
-   * - tickCOR
-     - COR grid values
    * - colCOR
-     - COR grid color. (Default: blue)
+     - CORRELATION grid color. (Default: blue)
+   * - colsCOR
+     - CORRELATION dictionary of grid colors with: 'grid', 'tick_labels', 'title' keys/values. If not provided or None, considers the monotonic 'colSTD' argument. ("Default: None")
    * - showlabelsCOR
      - 'on' (default) / 'off': Show the CORRELATION tick labels
    * - styleCOR
-     - Linestyle of the COR grid
+     - Line style of the CORRELATION grid
+   * - tickCOR[panel]
+     -  Tick values for correlation coefficients for two types of panelsCOR grid values
    * - titleCOR
      - 'on' / 'off' (default): Show CORRELATION axis title 
    * - widthCOR
