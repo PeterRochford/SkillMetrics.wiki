@@ -87,7 +87,7 @@ Options when MarkerDisplayed is 'colorbar'
    :widths: 2 10
 
    * - cmapZData
-     - data values to use for color mapping of markers, e.g. RMSD or BIAS (Default empty). Used to make range of values appear beside color bar.
+     - Data values to use for color mapping of markers, e.g. RMSD or BIAS (Default empty). Used to make range of values appear beside color bar.
    * - locationColorBar
      - Location for the colorbar, 'NorthOutside' or 'EastOutside'.
    * - titleColorBar
@@ -163,6 +163,8 @@ Correlation Axis Options
      -  Tick values for correlation coefficients for two types of panelsCOR grid values
    * - titleCOR
      - 'on' / 'off' (default): Show CORRELATION axis title 
+   * - titleCORshape
+     - The shape of the label 'correlation coefficient'. Accepted values are 'curved' or 'linear'. (Default: 'curved')
    * - widthCOR
      - Line width of the COR grid
 
@@ -175,9 +177,9 @@ Observation Point Options
    * - colOBS
      - Observation STD color. (Default: magenta)
    * - markerObs
-     - Marker for observation STD point on axis. (Default: none)
+     - Marker to use for x-axis indicating observed STD.A choice of 'None' will suppress appearance of marker. (Default None)
    * - styleOBS
-     - Linestyle of the observation STD circle
+     - Line style for observation grid line. A choice of empty string ('') will suppress appearance of the grid line. (Default: '')
    * - titleOBS
      - Label for observation STD point on axis 
    * - widthOBS
