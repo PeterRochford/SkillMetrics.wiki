@@ -10,9 +10,9 @@ Python.
 
 It supports the following arguments as options. 
 
--noshow : No figure is shown if this flag is present
+_-noshow : No figure is shown if this flag is present_
 
--nosave : No figure is saved if this flag is present
+_-nosave : No figure is saved if this flag is present_
 
 -output_file : Defines the output file name
 
