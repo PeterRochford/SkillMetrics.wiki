@@ -6,9 +6,9 @@ This example shows how to calculate the required statistics and produce the Tayl
 
 It supports the following arguments as options.
 
--noshow : No figure is shown if this flag is present
+_-noshow : No figure is shown if this flag is present_
 
--nosave : No figure is saved if this flag is present
+_-nosave : No figure is saved if this flag is present_
 
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution:
