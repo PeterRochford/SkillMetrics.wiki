@@ -5,6 +5,7 @@ This example shows how to calculate the required statistics and produce the targ
 It supports the following arguments as options. 
 
 -noshow : No figure is shown if this flag is present
+
 -nosave : No figure is saved if this flag is present
 
 They can be invoked from a command line as, for example, to not show the plot to allow batch execution: 
