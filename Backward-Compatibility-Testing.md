@@ -12,7 +12,7 @@ _-h : help_
 
 It can be invoked from a command line as, for example, to remove the new files:
 
-$ python test_plots.py -clean_files
+`$ python test_plots.py -clean_files`
 
 # How It Works
 
@@ -22,10 +22,9 @@ The new files are compared pixel-wise with the previously existing example graph
 
 Percentage change: 100% * sum of pixel color differences / mean colors intensity
 
-Some image files are generated with different width/height depending on the system. When the size of the current image and the size of the new image are different, both are resized to have the same size and then compared. This is reported in the
-script output if it occurs.
+Some image files are generated with different width/height depending on the system. When the size of the current image and the size of the new image are different, both are resized to have the same size and then compared. This is reported in the script output if it occurs.
 
-Changes less than 2% may be considered negligible (GOOD). Between 2% and 10% should be double checked (CHECK). More than 10% is a probable case of a difference arising due to a bug (BAD). The test_plot script reports these outcomes according to the percentage. 
+Changes less than 2% may be considered negligible (GOOD). Between 2% and 10% should be double checked (CHECK). More than 10% is a probable case of a difference arising due to a bug (BAD). Note that the resized images are expected to have bigger 'distances' due to changes caused by the resizing step, and that these percentage thresholds were taken arbitrarily. The test_plot script reports these outcomes according to the percentage. 
 
 # List of Scripts
 
@@ -66,6 +65,8 @@ An example of the script output for only example target diagrams is shown below.
  `09:   2.48% distance between 'target9_example.png' and 'target9.png', CHECK (size adjusted).`
 
 `New files were kept after comparison.`
+
+It is expected that test cases will be added over time as the SkillMetrics package continues to evolve. 
 
 # Author
 
