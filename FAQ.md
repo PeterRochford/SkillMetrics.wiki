@@ -229,7 +229,7 @@ To visually illustrate, I’ve created three Taylor diagrams below using model p
 9    M9   828  0.673950  0.752989  1.015737  0.851245  
 </pre>
 
-![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M3.png)
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M3.png" width=40% height=40%>
 
 <pre>
   model     N     crmsd     ccoef     sdevf     sdevr  
@@ -245,7 +245,7 @@ To visually illustrate, I’ve created three Taylor diagrams below using model p
 9    M9   828  0.673950  0.752989  1.015737  0.851245  
 </pre>
 
-![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M5.png)
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M5.png" width=40% height=40%>
 
 <pre>
   model     N     crmsd     ccoef     sdevf     sdevr  
@@ -261,7 +261,7 @@ To visually illustrate, I’ve created three Taylor diagrams below using model p
 9    M9   828  0.673950  0.752989  1.015737  0.851245  
 </pre>
 
-![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M9.png)
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M9.png" width=40% height=40%>
 
 Q13. How to add more radial RMSD contours?
 
@@ -347,3 +347,8 @@ A16. There are many solutions for this on the Internet and your particular imple
     `# Write each data structure to a CSV file`
     `df = pandas.DataFrame(object.ref)`
     `df.to_csv(r'ref.csv')`
+
+Q17. How how can I have my code changes added to the SkillMetrics package?
+
+A17. New options and capabilities to the package are always welcome. Submit a pull request from your forked branch after having exercised due diligence by performing 
+[Regression Testing](https://github.com/PeterRochford/SkillMetrics/wiki/Regression-Testing). I will try to consider the pull request in due course. Please be patient, as I support this in my personal time as a hobby and available time can be at a premium with my employment obligations. 
