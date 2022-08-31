@@ -1,6 +1,6 @@
 # Summary
 
-A script is available for regression testing of the SkillMetrics package when implementing updates or new capabilities. This is done to ensure code updates retain backward compatibility of the diagrams created, and to safeguard the occurrence of bugs when new capabilities are implemented. This is accomplished by comparing the images in the plots created by the example scripts against the reference ones posted on GitHub, e.g. target1.png with respect to target1_example.png. 
+A script is available for backward compatibility testing of the SkillMetrics package when implementing updates or new capabilities. This is done to ensure code updates retain backward compatibility of the diagrams created, and to safeguard the occurrence of bugs when new capabilities are implemented. This is accomplished by comparing the images in the plots created by the example scripts against the reference ones posted on GitHub, e.g. target1.png with respect to target1_example.png. 
 
 The [test_plots.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Test/test_plots.py) script facilitates identification of undesired side effects of updates related to the generation of target and Taylor diagrams using the existing examples.
 
@@ -74,4 +74,4 @@ A heartfelt thank you is given to the author for this time saving contribution.
 
 Andre D. L. Zanchetta ("adlzanchetta" in multiple social media), adlzanchetta@gmail.com
 
-Regression Test Script: [test_plots.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Test/test_plots.py)
+Backward Compatibility Test Script: [test_plots.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Test/test_plots.py)
