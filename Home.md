@@ -6,7 +6,7 @@ This package contains a collection of functions for calculating the skill of mod
 
 To install the package simply use the pip command:
 
-pip install SkillMetrics
+`pip install SkillMetrics`
 
 # Diagram Examples
 
@@ -15,9 +15,13 @@ The target and Taylor diagrams produced by the several examples posted on this w
 * [Target Diagrams](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Examples)
 * [Taylor Diagrams](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram-Examples)
 
+It is expected that examples will be added over time as the SkillMetrics package continues to evolve. So, revisit this page whenever the need arises to produce new diagrams. 
+
 # Tutorial
 
 An easy tutorial is provided here in the form of a series of example scripts to illustrate how to produce target and Taylor diagrams in a variety of formats using the Skill Metrics package. For background information on target diagrams the reader is referred to Jolliff et al. (2009) and for Taylor diagrams to the primer. There are 7 examples for target diagrams and 8 examples for Taylor diagrams that successively progress from very simple to more customized figures. These series of examples provide an easy tutorial on how to use the various options of the target_diagram and taylor_diagram functions. They also provide a quick reference in future for how to produce the diagrams with specific features. The diagrams produced by each script are in Portable Network Graphics (PNG) format and have the same file name as the script with a "png" suffix. Examples of the diagrams produced can be found in the Examples folder with the same file name as the script and ending in '_example.png'. For example the diagram produced by target1.m is named target1_example.png. All target diagram examples require the target_data.pkl file while the Taylor examples require the taylor_data.pkl file. Follow the links below to navigate each of the target and Taylor diagram examples.
+
+Examples will be added over time as the SkillMetrics package continues to evolve. 
 
 ## Target Diagrams
 * [Target Diagram Options](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Options)
@@ -72,6 +76,19 @@ A list of the currently available plotting options for the diagrams can be found
 # Trouble Shooting
 
 For problems encountered using the package refer to the [FAQ](https://github.com/PeterRochford/SkillMetrics/wiki/FAQ) page of the Wiki.
+
+# How to cite SkillMetrics
+
+Peter A. Rochford (2016) SkillMetrics: A Python package for calculating the skill of model predictions against observations, https://github.com/PeterRochford/SkillMetrics
+
+```
+@misc{rochfordskillmetrics, 
+  title={SkillMetrics: A Python package for calculating the skill of model predictions against observations}, 
+  author={Peter A. Rochford}, 
+  year={2016}, 
+  url={https://github.com/PeterRochford/SkillMetrics}
+}
+```
 
 # References
 
