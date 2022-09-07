@@ -4,9 +4,15 @@ This package contains a collection of functions for calculating the skill of mod
 
 # Installation
 
-To install the package simply use the pip command:
+To install the package simply use the pip3 command:
 
-`pip install SkillMetrics`
+`pip3 install SkillMetrics`
+
+If you are upgrading the package then include the upgrade option:
+
+`pip3 install SkillMetrics --upgrade`
+
+Note that SkillMetrics now only supports Python 3 because Python 2 has been deprecated. Using `pip` to install may therefore not work. 
 
 # Diagram Examples
 
