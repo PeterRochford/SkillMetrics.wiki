@@ -14,7 +14,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python target4.py -noshow
+`python target4.py -noshow`
 
 All functions in the SkillMetrics library are designed to only work with one-dimensional arrays, e.g. time series of observations at a selected location. The one-dimensional data are read in as dictionaries via Comma, Separated, 
 Value (CSV) files:
