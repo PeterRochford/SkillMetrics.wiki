@@ -79,6 +79,10 @@ A list of the currently available plotting options for the diagrams can be found
 * [target diagram](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Options)
 * [Taylor diagram](https://github.com/PeterRochford/SkillMetrics/wiki/Taylor-Diagram-Options)
 
+# Reading Data
+
+Functions are provided for reading data for which skill metrics and diagrams are desired as a courtesy to users. However, these functions are **not** included within the skill_metrics module. Refer to the [Reading Data](https://github.com/PeterRochford/SkillMetrics/wiki/Reading-Data) Wiki page for the list of available functions and how to use.
+
 # Trouble Shooting
 
 For problems encountered using the package refer to the [FAQ](https://github.com/PeterRochford/SkillMetrics/wiki/FAQ) page of the Wiki.
