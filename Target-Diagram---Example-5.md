@@ -25,4 +25,5 @@ This is done to make it easy for people who are new to Python to adapt this scri
 The plot is written to a file in Portable Network Graphics (PNG) format. Other formats are available by specifying the appropriate file suffix for graphics supported by matplotlib in the `savefig` function. 
 
 The reference data used in this example are cell concentrations of a phytoplankton collected from cruise surveys at selected locations and time. The model predictions are from three different simulations that have been space-time interpolated to the location and time of the sample collection. 
+
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target5_example.png)
