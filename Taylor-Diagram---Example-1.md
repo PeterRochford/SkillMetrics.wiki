@@ -13,7 +13,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution:
 
-$ python taylor1.py -noshow
+`python taylor1.py -noshow`
 
 The reference data used in this example are cell concentrations of a phytoplankton collected from cruise surveys at selected locations and time. The model predictions are from three different simulations that have been space-time interpolated to the location and time of the sample collection. 
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor1_example.png)
