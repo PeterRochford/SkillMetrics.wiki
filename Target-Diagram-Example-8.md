@@ -20,7 +20,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python target8.py -noshow
+`python target8.py -noshow`
 
 The data sets are yearly time series for years 2001-2014, each stored as
 a list in a dictionary having a key of the form 'spi_2001', 'spi_2002', etc.
