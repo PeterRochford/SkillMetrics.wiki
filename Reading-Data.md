@@ -27,7 +27,9 @@ data        latitude    longitude    depth    jday            units
 The functions available for reading data are: 
 
 * [load_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from Comma, Separated, Value (CSV) files and returns them in dictionary objects. 
-(Requires: [read_csv_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/read_csv_data.py))
+  * Requires: [read_csv_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/read_csv_data.py)
+  * Sample CSV file: [pred1.csv](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/pred1.csv)
 * [load_dataframe](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from Comma, Separated, Value (CSV) files and returns them in Pandas DataFrame objects. 
-(Requires: [get_time_series](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/get_time_series.py), 
+  * Requires: [get_time_series](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/get_time_series.py), 
 [read_csv_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/read_csv_data.py))
+  * Sample CSV file: [pred1_units.csv](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/pred1_units.csv)
