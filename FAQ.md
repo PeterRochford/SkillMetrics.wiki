@@ -331,7 +331,7 @@ A2. You can find out the contents of what has been loaded from a pkl file using 
     `pprint(vars(object))`
 
 
-Q3. How how can I convert pkl file to csv using python?
+Q3. How can I convert a pkl file to csv using python?
 
 A3. There are many solutions for this on the Internet and your particular implementation will depend upon the contents of the pickle file. Enclosed below is a simple solution using pandas for the pkl file used for the example target diagram scripts. 
 
@@ -368,6 +368,12 @@ A3. There are many solutions for this on the Internet and your particular implem
     `# Write each data structure to a CSV file`
     `df = pandas.DataFrame(object.ref)`
     `df.to_csv(r'ref.csv')`
+
+
+Q4. How can I read in data from a Comma, Separated, Value (CSV) file. 
+
+A4. Refer to [Reading Data](https://github.com/PeterRochford/SkillMetrics/wiki/Reading-Data). 
+
 
 # Contribute
 
