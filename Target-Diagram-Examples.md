@@ -35,3 +35,7 @@ The target diagrams produced by the several examples posted on this wiki are sho
 [Target Diagram Example 9](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Example-9)
 
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target9_example.png)
+
+[Target Diagram Example 10](https://github.com/PeterRochford/SkillMetrics/wiki/Target-Diagram-Example-10)
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target10_example.png)
