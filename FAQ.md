@@ -1,43 +1,60 @@
-# Frequently Asked Questions
+# Installation Issues
 
 Q1. I tried installing/upgrading the Skill Metrics package using the following pip install commands but it did not work for me:
 
-% pip install SkillMetrics
+`pip install SkillMetrics`
 
 or
 
-% pip install SkillMetrics --upgrade
+`pip install SkillMetrics --upgrade`
 
 Is there another way to install the package?
 
 A1. You may want to first try installing the package as a superuser because of how permissions are set on your computer.
 
-% sudo pip install SkillMetrics
+`sudo pip install SkillMetrics`
 
 or
 
-% sudo pip install SkillMetrics --upgrade
+`sudo pip install SkillMetrics --upgrade`
 
 Second, you might also try installing the package by downloading it directly from the GitHub web page and running the setup.py script in the top level folder:
 
-% python setup.py install
+`python setup.py install`
 
 Note that depending upon how your pip is defined, you may be installing the package under Python 2.7 versus your latest Python 3. To find out which one, run pip with a request for the version:
 
+```
 % which pip
 /opt/local/bin/pip
 % pip --version
 pip 19.1 from /opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/pip (python 2.7)
+```
 
 To install under Python 3 you may have to use the pip3 command instead.
 
-% sudo pip3 install SkillMetrics
+`sudo pip3 install SkillMetrics`
 
 or
 
-% sudo pip3 install SkillMetrics --upgrade
+`sudo pip3 install SkillMetrics --upgrade`
 
-Q2. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
+Q2. A "pip install SkillMetrics --upgrade" doesn't install the latest update (1.2.1). It still installs version 1.1.8. Specifying the version to install produces the error:
+```
+"No matching distribution found for SkillMetrics==1.2.1"
+```
+
+A2. Conflicts may arise because of the installation of Python distributions such as Anaconda or web browser environments such as Google Colab. Try downloading the SkillMetrics code from the repository and importing it directly. 
+
+Open the SkillMetrics code repository and download the code as zip. Unzip and copy the skill_metrics folder to the location of your code. You can then
+
+`import skill_metrics as sm`
+
+Python will first look at the package folder at your code location before it will search in any other location on your computer so it will import the from the folder you downloaded. This works for most users.
+
+# Environment Issues
+
+Q1. Why does the Skill Metrics package not appear when I run Python from within Eclipse? I get the following error:
 
 Traceback (most recent call last):
 
@@ -47,7 +64,7 @@ Traceback (most recent call last):
 
 ImportError: No module named skill_metrics
 
-A2. Check that the Eclipse configuration for Python Interpreters includes the directory within which packages are installed. For MacOS, the Skill Metrics package is installed in /Library/Frameworks/Python.Frameworks/Versions/2.7/lib/python2.7/site-packages. Alternatively, if you have downloaded the complete directory tree from GitHub you will need to include the root folder in the PYTHONPATH, e.g. /${PROJECT_DIR_NAME}. Instructions are given below for Eclipse Neon.2 Release (4.6.2).
+A1. Check that the Eclipse configuration for Python Interpreters includes the directory within which packages are installed. For MacOS, the Skill Metrics package is installed in /Library/Frameworks/Python.Frameworks/Versions/2.7/lib/python2.7/site-packages. Alternatively, if you have downloaded the complete directory tree from GitHub you will need to include the root folder in the PYTHONPATH, e.g. /${PROJECT_DIR_NAME}. Instructions are given below for Eclipse Neon.2 Release (4.6.2).
 
 _PIP Package Installation_
 
@@ -76,8 +93,9 @@ To make this change for a source folder installation in MacOS or Windows, perfor
 
 The SkillMetrics package should now be found by the calling Python script.
 
+# Plotting Issues
 
-Q3. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
+Q1. Why does the Skill Metrics package report the following error when plotting symbol markers on the diagrams?
 
 `Traceback (most recent call last):`
 
@@ -95,7 +113,7 @@ Q3. Why does the Skill Metrics package report the following error when plotting 
 
 `AttributeError: 'module' object has no attribute 'to_rgb'`
 
-A3. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
+A1. This problem occurs when using an earlier version of matplotlib than 2.0.0. The latter is distributed with Python 3.6 but standard distributions of Python 2.7 are usually distributed with earlier versions of matplotlib (e.g. 1.3.1 and 1.5.0). To check what version of matplotlib you are using execute the following statements at the Python command line (or within a script):
 
 `% /usr/bin/python`
 
@@ -139,20 +157,19 @@ A check on the version after installation completes should yield the following r
 
 `>>> ^D`
 
+Q2. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
 
-Q4. In the rare case where two model predictions compared against observations fall on the same point, is there a way for the two symbols to be seen on the target and Taylor diagrams? 
-
-A4. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
-
-
-Q5. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
-
-A5. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+A2. You can control the face color of the marker symbols using the **alpha** option to change the blending of symbol face color (0.0 transparent through 1.0 opaque). Try setting the face color to transparent (alpha = 0). This will allow symbols of different shape to be seen when lying over one another. Examples of how to do this can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
 
 
-Q6. Is there a way to easily change the size of the fonts on the target and Taylor diagrams?
+Q3. Is there an easy way to check whether points within a target or Taylor diagram occupy the same location? 
 
-A6. This is possible using the matplotlib customization function _matplotlib.rc_ within your main program to dynamically change the font size of all the text. For example, to set all the text to use a font size of 11 pt include the following pair of statements:
+A3. Use the **check_duplicate_stats** function to find the pairs of points that reside within a certain percentage distance of each other (default is 1%), and then use the **report_duplicate_stats** function to report these pairs of points. Examples of their usage can be found in _Target Diagram Example 7_ and _Taylor Diagram Example 9_.
+
+
+Q4. Is there a way to easily change the size of the fonts on the target and Taylor diagrams?
+
+A4. This is possible using the matplotlib customization function _matplotlib.rc_ within your main program to dynamically change the font size of all the text. For example, to set all the text to use a font size of 11 pt include the following pair of statements:
 
 `import matplotlib as mpl`
 
@@ -165,41 +182,37 @@ Note that applying other features such as
 will not work because this property is explicitly overridden in the function _plot_pattern_diagram_marker_. Of course, you can always choose to edit the functions in the SkillMetrics functions to tailor the diagram properties to your preferences.
 
 
-Q7. Is there a way to retrieve the earlier matplotlib 1.x font style for the text?
+Q5. Is there a way to retrieve the earlier matplotlib 1.x font style for the text?
 
-A7. This is possible using the matplotlib 2.0 style use function within your main program to change the font style to classic.
+A5. This is possible using the matplotlib 2.0 style use function within your main program to change the font style to classic.
 
 `import matplotlib as mpl`
 
 `mpl.style.use('classic')`
 
 
-Q8. When I try to run the taylor2.py example program I encounter problems with loading the taylor_data.pkl data file. How to fix this problem?
+Q6. When I try to run the taylor2.py example program from the command line in the Scientific PYthon Development EnviRonment (Spyder) it doesn't use the same graphics as what appears in the plot examples. How to correct this problem?
 
-A8. Pickling is a way to convert a python object (list, dict, etc.) into a character stream. The idea is that this character stream contains all the information necessary to reconstruct the object in another python script. A problem with loading the pickle file may occur if you downloaded the .pkl file directly from GitHub. The file may get downloaded in html format rather than pkl. Check that the downloaded file has a binary format and if not, then download the file again making sure it preserves its native file format.
-
-
-Q9. When I try to run the taylor2.py example program from the command line in the Scientific PYthon Development EnviRonment (Spyder) it doesn't use the same graphics as what appears in the plot examples. How to correct this problem?
-
-A9. Implementing the following lines at the beginning of the example program apparently corrects the problem:
+A6. Implementing the following lines at the beginning of the example program apparently corrects the problem:
 
 `import matplotlib`
 
 `matplotlib.use('TkAgg')`
 
+Q7. When I produce a diagram containing small values for the ticks on the axes I get a messy looking diagram with tick values containing many significant values, e.g. 0.0300000000000013. How can I limit the values to a much smaller number of significant figures, e.g. 0.03?
 
-Q10. When I produce a diagram containing small values for the ticks on the axes I get a messy looking diagram with tick values containing many significant values, e.g. 0.0300000000000013. How can I limit the values to a much smaller number of significant figures, e.g. 0.03?
-
-A10. This problem typically arises when using the numpy arange function to produce a range of values for the axes tick values. The easy way to correct the problem is to round off the resulting values with the numpy around function and then provide these values to the target_diagram or taylor_diagram function, e.g.
+A7. This problem typically arises when using the numpy arange function to produce a range of values for the axes tick values. The easy way to correct the problem is to round off the resulting values with the numpy around function and then provide these values to the target_diagram or taylor_diagram function, e.g.
 
 `ticks = np.around(np.arange(-0.03,0.031,0.01),2))`
 
 `sm.target_diagram(bias,crmsd,rmsd, markerLabel = label, ticks = ticks)`
 
+This problem should also now be resolved automatically with the latest version of the package.
 
-Q11. The graphs generated through the SkillMetrics Python package show individual model RMSD values on my Taylor diagram that are different from the RMSD values calculated from my raw CSV data. Why?
 
-A11. The RMSD contours displayed on the Taylor diagram are centered RMSD. The convention for Taylor diagrams is to use the "RMSD" label rather than "CRMSD". As a consequence, many users mistakenly calculate these centered RMSD using the "rmsd" function rather than the "centered_rms_dev" in the SkillMetrics package:
+Q8. The graphs generated through the SkillMetrics Python package show individual model RMSD values on my Taylor diagram that are different from the RMSD values calculated from my raw CSV data. Why?
+
+A8. The RMSD contours displayed on the Taylor diagram are centered RMSD. The convention for Taylor diagrams is to use the "RMSD" label rather than "CRMSD". As a consequence, many users mistakenly calculate these centered RMSD using the "rmsd" function rather than the "centered_rms_dev" in the SkillMetrics package:
 
 `rmsd = sm.rmsd(pred,obs) # root-mean-square deviation`
 
@@ -208,9 +221,9 @@ A11. The RMSD contours displayed on the Taylor diagram are centered RMSD. The co
 Make certain you are calculating centered RMSD values from your raw data when wishing to compare against the values plotted in the Taylor diagram. Note that the taylor_statistics function returns CRMSD values and not RMSD. 
 
 
-Q12. The centered RMSD values values calculated from my raw CSV data do not appear on the Taylor diagrams where they should relative to the contours. Why?
+Q9. The centered RMSD values values calculated from my raw CSV data do not appear on the Taylor diagrams where they should relative to the contours. Why?
 
-A12. Check whether you are calculating the statistics for each model using a different set of observations for each model. That is the set of data for each model has its own unique set of observation data to which it is paired. This is a mistake commonly made by users inexperienced in the use of these diagrams. A Taylor diagram is only meaningful if you calculate all your model predictions with respect to the same set of observations. 
+A9. Check whether you are calculating the statistics for each model using a different set of observations for each model. That is the set of data for each model has its own unique set of observation data to which it is paired. This is a mistake commonly made by users inexperienced in the use of these diagrams. A Taylor diagram is only meaningful if you calculate all your model predictions with respect to the same set of observations. 
 
 The key point to understand is that in the Taylor diagram the Centered RMSD (CRMSD) contours have an origin that is specified by the value of the standard deviation (SDEV) of the observations. If different observations are used for the statistics calculated for the differences between each model and observation, then the standard deviation of the observations changes for each model point. The RMSD contours change position accordingly as do the locations of the model points in the Taylor diagram. Comparing the location of the model points relative to the observation RMSD point on the x-axis then becomes meaningless as it is not a constant reference. The underlying Taylor criterion is not satisfied and the value of the diagram is lost. 
 
@@ -263,20 +276,27 @@ To visually illustrate, I’ve created three Taylor diagrams below using model p
 
 <img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M9.png" width=40% height=40%>
 
-Q13. How to add more radial RMSD contours?
+Q10. How to add more radial RMSD contours?
 
-A13. You can specify the RMSD contours using the tickRMS option as well as control the precision of the numeric labels using the rmsLabelFormat option:
+A10. You can specify the RMSD contours using the tickRMS option as well as control the precision of the numeric labels using the rmsLabelFormat option:
 
 `sm.taylor_diagram(sdev,crmsd,ccoef, tickRMS = np.arange(0,60,20), `
                       `rmsLabelFormat = ':.1f')`
 
-Q14. Is it possible to limit the correlation range within a Taylor diagram when there is a cloud of data with similar correlation values so as to make the plot clarity better?
+Q11. Is it possible to limit the correlation range within a Taylor diagram when there is a cloud of data with similar correlation values so as to make the plot clarity better?
 
-A14. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see “Taylor Diagram Primer” document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
+A11. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see “Taylor Diagram Primer” document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
 
-Q15. How to see the contents of the pickle files used in the target and taylor example scripts?
+# Data Input
 
-A15. You can find out the contents of what has been loaded from a pkl file using the type() and vars() functions on the object loaded from the file. Some example code for the pkl file used for the example target diagram scripts is included below. 
+Q1. When I try to run the taylor2.py example program I encounter problems with loading the taylor_data.pkl data file. How to fix this problem?
+
+A1. Pickling is a way to convert a python object (list, dict, etc.) into a character stream. The idea is that this character stream contains all the information necessary to reconstruct the object in another python script. A problem with loading the pickle file may occur if you downloaded the .pkl file directly from GitHub. The file may get downloaded in html format rather than pkl. Check that the downloaded file has a binary format and if not, then download the file again making sure it preserves its native file format.
+
+
+Q2. How to see the contents of the pickle files used in the target and taylor example scripts?
+
+A2. You can find out the contents of what has been loaded from a pkl file using the type() and vars() functions on the object loaded from the file. Some example code for the pkl file used for the example target diagram scripts is included below. 
 
 `# Simple Python script`
 
@@ -310,9 +330,10 @@ A15. You can find out the contents of what has been loaded from a pkl file using
     `# Print the variables of the object loaded from pickle file`
     `pprint(vars(object))`
 
-Q16. How how can I convert pkl file to csv using python?
 
-A16. There are many solutions for this on the Internet and your particular implementation will depend upon the contents of the pickle file. Enclosed below is a simple solution using pandas for the pkl file used for the example target diagram scripts. 
+Q3. How how can I convert pkl file to csv using python?
+
+A3. There are many solutions for this on the Internet and your particular implementation will depend upon the contents of the pickle file. Enclosed below is a simple solution using pandas for the pkl file used for the example target diagram scripts. 
 
 `import pandas`
 
@@ -348,7 +369,9 @@ A16. There are many solutions for this on the Internet and your particular imple
     `df = pandas.DataFrame(object.ref)`
     `df.to_csv(r'ref.csv')`
 
-Q17. How how can I have my code changes added to the SkillMetrics package?
+# Contribute
 
-A17. New options and capabilities to the package are always welcome. Submit a pull request from your forked branch after having exercised due diligence by performing 
+Q1. How how can I have my code changes added to the SkillMetrics package?
+
+A1. New options and capabilities to the package are always welcome. Submit a pull request from your forked branch after having exercised due diligence by performing 
 [Regression Testing](https://github.com/PeterRochford/SkillMetrics/wiki/Regression-Testing). I will try to consider the pull request in due course. Please be patient, as I support this in my personal time as a hobby and available time can be at a premium with my employment obligations. 
