@@ -9,7 +9,7 @@ The one-dimensional data are read in and provided as dictionaries of lists via C
 data_files = ['pred1.csv', 'pred2.csv', 'pred3.csv', 'ref.csv']
 data = load_data(data_files)
 ```
-The format the CSV file must satisfy is described in the comments of the chosen read data function. For the `load_data` function cited above, an example of the format for the contents of a CSV file is 
+The format the CSV file must satisfy is described in the comments of the chosen read data function. For the `load_data` function cited above, an example of the format for the contents of a CSV file is: 
 ```    
 data        latitude    longitude    depth    jday            units
 52.9110002  43.161833   -69.576667   -1       3045.255556     cell/L
@@ -26,10 +26,10 @@ data        latitude    longitude    depth    jday            units
 
 The functions available for reading data are: 
 
-* [load_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from Comma, Separated, Value (CSV) files and returns them in dictionary objects. 
+* [load_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from CSV files and returns them in dictionary objects. 
   * Requires: [read_csv_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/read_csv_data.py)
   * Sample CSV file: [pred1.csv](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/pred1.csv)
-* [load_dataframe](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from Comma, Separated, Value (CSV) files and returns them in Pandas DataFrame objects. 
+* [load_dataframe](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/load_data.py): Reads data from CSV files and returns them in Pandas DataFrame objects. 
   * Requires: [get_time_series](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/get_time_series.py), 
 [read_csv_data](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/read_csv_data.py))
   * Sample CSV file: [pred1_units.csv](http://github.com/PeterRochford/SkillMetrics/blob/master/Examples/pred1_units.csv)
