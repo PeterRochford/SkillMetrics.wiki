@@ -193,3 +193,12 @@ Control Options
 
    * - checkStats
      - 'on' / 'off' (default): Check input statistics satisfy Taylor relationship
+
+Plotting Options from File
+---------------
+
+.. list-table::
+   :widths: 2 10
+
+   * - taylor_options_file
+     - name of CSV file containing values for optional arguments of the taylor_diagram function. If no file suffix is given a '.csv' is assumed. (Default: empty string '')
