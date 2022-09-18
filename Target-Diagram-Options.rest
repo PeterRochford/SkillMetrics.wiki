@@ -122,7 +122,18 @@ Diagram Options
      - Circle line specification (default dashed black, '--k')
    * - circleLineWidth
      - Circle line width
+   * - circleStyle
+     - Line style for circles, e.g. "--" (Default: None)
    * - normalized
      - 'on' / 'off' (default): normalized target diagram
    * - obsUncertainty
      - Observational Uncertainty (default of 0)
+
+Plotting Options from File
+---------------
+
+.. list-table::
+   :widths: 2 10
+
+   * - target_options_file
+     - name of CSV file containing values for optional arguments of the target_diagram function. If no file suffix is given a '.csv' is assumed. (Default: empty string '')
