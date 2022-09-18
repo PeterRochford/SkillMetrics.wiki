@@ -47,3 +47,9 @@ widthobs			linewidth for observation grid line (Default: .8)
 widthrms			linewidth for RMS grid lines (Default: .8)
 widthstd			linewidth for STD grid lines (Default: .8)
 ```
+
+# Author
+
+A thank you is given to the author for this time saving contribution. 
+
+Kevin Wu, kevinwu5116@gmail.com
