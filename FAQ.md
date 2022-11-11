@@ -285,7 +285,15 @@ A10. You can specify the RMSD contours using the tickRMS option as well as contr
 
 Q11. Is it possible to limit the correlation range within a Taylor diagram when there is a cloud of data with similar correlation values so as to make the plot clarity better?
 
-A11. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see “Taylor Diagram Primer” document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
+A11. It is not possible to limit the correlation range because the Taylor diagram is based on the similarity of the equation relating the various statistics with the Law of Cosines (see [Taylor Diagram Primer](https://github.com/PeterRochford/SkillMetrics/blob/master/Documents/Taylor%20Diagram%20Primer.pdf) document). Furthermore, if your data points are that close together one has to question whether the differences are significant. 
+
+Q12. When we look at the Taylor diagram, we clearly see the correlation value of 0.5 does not fall on the 45-degree mark. Why does this happen? How do you calculate the angular ticks and labels? Furthermore, if we do not need isolines representing RMSE, do we need to calculate RMSE at all, or do we use STD and correlation to plot points?
+
+A12. Refer to the equation at the bottom of page 2 of the [Taylor Diagram Primer](https://github.com/PeterRochford/SkillMetrics/blob/master/Documents/Taylor%20Diagram%20Primer.pdf) document for how the angle is calculated in a Taylor diagram. 
+
+Strictly, only the STD and correlation values are needed to plot points in the Taylor diagram. The taylor_diagram method still requires you provide the RMSE, as this information is needed when using the color bar options to color code the markers positioned at the points. Note that the RMSE will be calculated as a matter of course when using the taylor_statistics function. 
+
+The SkillMetrics package provides the option to suppress the isolines representing RMSE as shown in [Taylor Diagram Example 13](https://github.com/PeterRochford/SkillMetrics/wiki/Examples:-Taylor-Diagrams#taylor-diagram-example-13).
 
 # Data Input
 
