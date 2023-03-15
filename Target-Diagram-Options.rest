@@ -17,10 +17,10 @@ General Options
 .. list-table::
    :widths: 2 10
 
-   * - overlay
-     - 'on' / 'off' (default): Switch to overlay current statistics on target diagram. Only markers will be displayed.
    * - colormap
      - 'on' / 'off' (default): Switch to map color shading of markers to colormap ("on") or min to max range of RMSDz values ("off"). Set to same value as option "nonRMSDz".
+   * - overlay
+     - 'on' / 'off' (default): Switch to overlay current statistics on target diagram. Only markers will be displayed.
 
 
 Options when ColorMap is 'on'
@@ -56,15 +56,17 @@ Options when MarkerDisplayed is 'marker'
    :widths: 2 10
 
    * - markerColor
-     - Marker color
+     - Single color to use for all markers (Default: None)
    * - markerColors
-     - Dictionary with two colors as keys ('face', 'edge') or None. If None or 'markerlegend' == 'on' then considers only the value of markerColor'. (Default: None)
+     - Dictionary with two colors as keys ('face', 'edge') or None. If None or 'markerlegend' == 'on' then considers only the value of 'markerColor'. (Default: None)
    * - markerLabel
-     - Labels for markers
+     - Labels for markers. (Default: '')
    * - markerLabelColor
      - Marker label color (Default: black)
    * - markerLegend
      - 'on' / 'off' (default): Use legend for markers
+   * - markers
+     - Dictionary providing individual control of the marker label, label color, symbol, size, face color, and edge color. (Default: none)
    * - markerSize
      - Marker size (Default: 10)
    * - markerSymbol
