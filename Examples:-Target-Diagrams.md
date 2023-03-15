@@ -344,3 +344,37 @@ The reference data used in this example are cell concentrations of a phytoplankt
 
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target10_example.png)
 
+
+# Target Diagram Example 11
+
+How to create a target diagram with a large number of symbols of different color along with a legend. 
+
+An eleventh example of how to create a target diagram with individual control of the marker symbols, color, type, size, etc. This allows the use to have custom control over the appearance of the markers and the legend. However, it requires the user to specify all the details for each marker in a dictionary where the key is the marker label provided as a string. For example, for river gauge "14197":
+```
+MARKERS = {
+    "14197": {              # marker label
+        "labelColor": "k",  # label color of black
+        "symbol": "+",      # plus marker symbol
+        "size": 9,          # marker size of 9 pt
+        "faceColor": "r",   # marker face color of red
+        "edgeColor": "r",   # marker edge color of red
+    }
+```
+
+It supports the following arguments as options. 
+
+_-noshow : No figure is shown if this flag is present_
+
+_-nosave : No figure is saved if this flag is present_
+
+They can be invoked from a command line as, for example, to not show the plot to allow batch execution: 
+
+`$ python target11.py -noshow`
+
+The target diagram created is for a model of water temperatures in the Farmington River basin of Connecticut. Note that the bias values were created for representative purposes and do not represent the true bias of the model water temperatures. 
+
+The data are stored in arrays named: bias, sdev, crmsd, rmsd, ccoef, and gageID. Each of these contain 1 reference value (first position) and 22 prediction values, for a total of 23 values. These arrays are stored in a container which is then written to a pickle file for Python 3 (.pkl3). The source data is an observation set at each location as well as a simulation set. 
+
+This data was provide courtesy of John Yearsley, Affiliate Professor, UW-Hydro|Computational Hydrology, University of Washington.
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target11_example.png)
