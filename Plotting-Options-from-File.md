@@ -1,5 +1,3 @@
-**"Coming Soon"**
-
 # Summary
 
 The SkillMetrics package supports the reading the plotting options for target or Taylor diagrams from an options configuration file instead of via keyword arguments in the function calls (`target_diagram`, `taylor_diagram`). This capability was added to: 1) reduce the lengthy list of keyword arguments to specify detailed appearance of the diagrams, and 2) make it easier for users to specify plotting options that are commonly used for all their diagrams. 
