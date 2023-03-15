@@ -305,7 +305,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python taylor10.py -nosave
+`$ python taylor10.py -nosave`
 
 The data are stored in arrays named: sdev, crmsd, ccoef, and gageID. Each of these contain 1 reference value (first position) and 22 prediction values, for a total of 23 values. These arrays are stored in a container which is then written to a pickle file. A different file suffix is used depending upon whether the file is created using Python 2 (.pkl) or Python 3 (.pkl3) because the pickle package is not cross version compatible for pickle files containing containers of dictionaries.
 
@@ -332,7 +332,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python taylor11.py -nosave
+`$ python taylor11.py -nosave`
 
 All functions in the Skill Metrics library are designed to only work with one-dimensional arrays, e.g. time series of observations at a selected location. The one-dimensional data are stored in arrays named: sdev, crmsd, ccoef, and bias. Each of these contain 1 reference value (first position) and 4 prediction values, for a total of 5 values. The plot is written to a file in Portable Network Graphics (PNG) format.
 
@@ -364,7 +364,7 @@ _-nosave : No figure is saved if this flag is present_
 
 They can be invoked from a command line as, for example, to not show the plot to allow batch execution: 
 
-$ python taylor12.py -nosave
+`$ python taylor12.py -nosave`
 
 The data sets are yearly time series for years 2001-2014, each stored as
 a list in a dictionary having a key of the form 'spi_2001', 'spi_2002', etc.
@@ -419,7 +419,7 @@ _-nosave : No figure is saved if this flag is present_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python taylor13.py -nosave
+`$ python taylor13.py -nosave`
 
 The data sets are yearly time series for years 2001-2014, each stored as
 a list in a dictionary having a key of the form 'spi_2001', 'spi_2002', etc.
@@ -484,10 +484,47 @@ _-output_file : Defines the output file name_
 They can be invoked from a command line as, for example, to not show the
 plot to allow batch execution: 
 
-$ python taylor14.py -nosave
+`$ python taylor14.py -nosave`
 
 Mock data is used in the example.
 
 This example was provided courtesy of Andre D. L. Zanchetta.
 
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor14_example.png)
+
+
+# Taylor Diagram Example 15
+
+How to create a Taylor diagram with a large number of symbols of different color along with a legend.
+
+A fifteenth example of how to create a Taylor diagram with individual control of the marker symbols, color, type, size, etc. This allows the use to have custom control over the appearance of the markers and the legend. However, it requires the user to specify all the details for each marker in a dictionary where the key is the marker label provided as a string. For example, for river gauge "14197": 
+```
+MARKERS = {
+    "14197": {              # marker label
+        "labelColor": "k",  # label color of black
+        "symbol": "+",      # plus marker symbol
+        "size": 9,          # marker size of 9 pt
+        "faceColor": "r",   # marker face color of red
+        "edgeColor": "r",   # marker edge color of red
+    }
+```
+It supports the following arguments as options.
+
+_-noshow : No figure is shown if this flag is present_
+
+_-nosave : No figure is saved if this flag is present_
+
+They can be invoked from a command line as, for example, to not show the plot to allow batch execution:
+
+`$ python taylor15.py -nosave`
+
+The Taylor diagram created is for a model of water temperatures in the Farmington River basin of Connecticut. This script is based on Taylor diagram example 10. 
+
+The data are stored in arrays named: bias, sdev, crmsd, rmsd, ccoef, and gageID. Each of these contain 1 reference value (first position) and 22 prediction values, for a total of 23 values. These arrays are stored in a 
+container which is then written to a pickle file for Python 3 (.pkl3).
+
+The source data is an observation set at each location as well as a simulation set. The reference value is chosen that more or less represents the consensus on acceptable values of the root-mean square error.
+
+This data was provide courtesy of John Yearsley, Affiliate Professor, UW-Hydro|Computational Hydrology, University of Washington.
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor15_example.png)
