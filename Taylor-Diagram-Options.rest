@@ -75,6 +75,8 @@ Options when MarkerDisplayed is 'marker'
      - Marker label color (Default: black)
    * - markerLegend
      - 'on' / 'off' (default): Use legend for markers
+   * - markers
+     - Dictionary providing individual control of the marker label, label color, symbol, size, face color, and edge color (Default: None)
    * - markerSize
      - Marker size (Default: 10)
    * - markerSymbol
