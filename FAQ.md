@@ -295,6 +295,44 @@ Strictly, only the STD and correlation values are needed to plot points in the T
 
 The SkillMetrics package provides the option to suppress the isolines representing RMSE as shown in [Taylor Diagram Example 13](https://github.com/PeterRochford/SkillMetrics/wiki/Examples:-Taylor-Diagrams#taylor-diagram-example-13).
 
+Q13. How can I adjust the legend size and location?
+
+A13. The legend size and many other properties can be adjusted using the matplotlib customization function _matplotlib.rc_ within your main program. For example, if your original figure is as given by the Taylor 10 example:
+
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor10_example.png" width=60% height=60%>
+
+then the following statements 
+
+```
+import matplotlib as mpl
+
+# Change legend whitespace to the border
+mpl.rc('legend', borderpad=1.0) # default is 0.4
+# Change vertical space between the legend entries
+mpl.rc('legend', labelspacing=1.0) #default is 0.5
+# Change the spacing between columns in the legend
+mpl.rc('legend', columnspacing=0.75) #default is 2.0
+# Draw a shadow behind legend
+mpl.rc('legend', shadow=True) #default is False
+# Make legend box blue
+mpl.rc('legend', edgecolor='b') #default is background patch boundary color
+```
+
+will change the legend appear as that shown below
+
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor_M13.png" width=60% height=60%>
+
+Information on the legend parameters that can be customized is provided in the matplotlib documentation for [legend and legend_handles](http://w.9lo.lublin.pl/DOC/python-matplotlib-doc/html/api/legend_api.html) as well as the tutorial for [style sheets](https://matplotlib.org/stable/tutorials/introductory/customizing.html) (see LEGEND part of default matplotlibrc file).
+
+Unfortunately, trying to control the legend font size and legend location
+
+```
+mpl.rc('legend', fontsize='large')
+mpl.rc('legend', loc='center right')
+```
+
+will not work because the former is explicitly overridden and the latter is controlled by the bbox_to_anchor keyword in the function _plot_pattern_diagram_marker_. Of course, you can always choose to edit the functions in the SkillMetrics functions to tailor the diagram properties to your preferences. 
+
 # Data Input
 
 Q1. When I try to run the taylor2.py example program I encounter problems with loading the taylor_data.pkl data file. How to fix this problem?
