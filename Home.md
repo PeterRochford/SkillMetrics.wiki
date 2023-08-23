@@ -66,6 +66,7 @@ Examples will be added over time as the SkillMetrics package continues to evolve
 There is also a simple program in the Examples folder ([all_stats.py](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/all_stats.py)) that provides examples of how to calculate the various skill metrics used or available in the toolbox. All the calculated skill metrics are written to an Excel file for easy viewing and manipulation. The script requires the [target_data.pkl](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/target_data.pkl) file. 
 
 * [bias](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/bias.py) : Calculate the bias between two variables
+* [bias_percent](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/bias_percent.py) : Calculate the percentage bias between two variables
 * [brier_score](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/brier_score.py) : Calculate Brier score (BS) between two variables
 * [centered_rms_dev](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/centered_rms_dev.py) : Calculate centered root-mean-square difference (CRMSD, E') between two variables
 * [check_taylor_stats](https://github.com/PeterRochford/SkillMetrics/blob/master/skill_metrics/check_taylor_stats.py) : Checks input statistics satisfy Taylor diagram relation to <1%.
