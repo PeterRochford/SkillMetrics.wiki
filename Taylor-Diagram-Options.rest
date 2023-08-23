@@ -73,6 +73,8 @@ Options when MarkerDisplayed is 'marker'
      - Labels for markers
    * - markerLabelColor
      - Marker label color (Default: black)
+   * - markerLayout
+     - Matrix layout for markers in legend [nrow, ncolumn], e.g. [4,None] for 4 rows and [None,3] for 3 columns. (Default [15, no. markers/15] )
    * - markerLegend
      - 'on' / 'off' (default): Use legend for markers
    * - markers
