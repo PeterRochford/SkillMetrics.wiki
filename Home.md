@@ -106,5 +106,5 @@ Peter A. Rochford (2016) SkillMetrics: A Python package for calculating the skil
 
 # References
 
-* Jolliff, J. K., J. C. Kindle, I. Shulman, B. Penta, M. Friedrichs, R. Helber, and R. Arnone (2009), Skill assessment for coupled biological/physical models of marine systems, J. Mar. Sys., 76(1-2), 64-82, [doi:10.1016/j.jmarsys.2008.05.014](http://www.sciencedirect.com/science/article/pii/S0924796308001103)
+* Jolliff, J. K., J. C. Kindle, I. Shulman, B. Penta, M. Friedrichs, R. Helber, and R. Arnone (2009), Summary diagrams for coupled hydrodynamic-ecosystem model skill assessment, J. Mar. Sys., 76(1-2), 64-82, [doi:10.1016/j.jmarsys.2008.05.014](https://www.sciencedirect.com/science/article/abs/pii/S0924796308001140)
 * Taylor, K. E. (2001) Summarizing multiple aspects of model performance in a single diagram, J. Geophys. Res., 106(D7), 7183–7192, [doi:10.1029/2000JD900719](http://www-pcmdi.llnl.gov/about/staff/Taylor/CV/Taylor_2001_JGR.pdf).
