@@ -64,3 +64,6 @@ The Taylor diagrams produced by the several examples posted on this wiki are sho
 
 ![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor16_example.png)
 
+[Taylor Diagram Example 17](https://github.com/PeterRochford/SkillMetrics/wiki/Examples:-Taylor-Diagrams#taylor-diagram-example-17)
+
+![](https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor17_example.png)
