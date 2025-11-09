@@ -333,6 +333,35 @@ mpl.rc('legend', loc='center right')
 
 will not work because the former is explicitly overridden and the latter is controlled by the bbox_to_anchor keyword in the function _plot_pattern_diagram_marker_. Of course, you can always choose to edit the functions in the SkillMetrics functions to tailor the diagram properties to your preferences. 
 
+Q14. How can I control the default markers and colors used in the diagrams?
+
+A14. The default pairs of markers & colors are specified within the get_default_markers function by the following lists:
+
+```
+MARKERS = ["+", "o", "x", "s", "d", "^", "v", "p", "h", "*"]
+COLORS = ["r", "b", "g", "c", "m", "y", "k"]
+```
+
+You can override these by using the default_colors and default_markers options in the call to the target or taylor diagram functions as shown below for the Taylor 16 example:
+
+```
+    # Define default list of marker symbols and colors
+    default_colors = ["r", "b", "g", "c", "m", "y"]
+    default_markers = ["+", "o", "x", "s"]
+    
+    # Produce the Taylor diagram
+    sm.taylor_diagram(sdev,crmsd,ccoef, markerLabel = label, 
+                      default_colors = default_colors, default_markers = default_markers, 
+                      taylor_options_file = 'taylor_option_config.csv')
+```
+Compared to the Taylor 10 example,
+
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor10_example.png" width=60% height=60%>
+
+this will produce the following result where where now a default of 4 marker symbols that are repeated with 6 colors is used as in the Taylor 16 example.
+
+<img src="https://github.com/PeterRochford/SkillMetrics/blob/master/Examples/taylor16_example.png" width=60% height=60%>
+
 # Data Input
 
 Q1. When I try to run the taylor2.py example program I encounter problems with loading the taylor_data.pkl data file. How to fix this problem?
