@@ -31,7 +31,7 @@ How to create a simple Taylor diagram that also shows the observational standard
 
 A second example of how to create a simple Taylor diagram, given one set of reference observations and multiple model predictions for the quantity.
 
-This example is a variation on the first example (taylor1) where now the standard deviation of the observations is also shown.
+This example is a variation on the first example (taylor1) where now the standard deviation of the observations is also shown. Moreover, it uses the 'labelRMSpos' feature to position the "RMSD" label inside the RMSD circle rather than outside (default). 
 
 It supports the following arguments as options. 
 
