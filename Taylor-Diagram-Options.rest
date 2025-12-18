@@ -107,6 +107,8 @@ RMS Axis Options
      - RMS grid and tick labels color. (Default: green)
    * - labelRMS
      - RMS axis label (Default: 'RMSD')
+   * - labelRMSpos
+     - 'outside' (default) / 'inside': Axis label position in RMS circle
    * - rincRMS
      - Axis tick increment for RMS values
    * - rmsLabelFormat
